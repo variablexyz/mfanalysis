@@ -16,6 +16,7 @@ const CLOUD = {
   passphrase: null,       // held in memory for the session only
   salt: null,
   status: 'local',        // local | signed-out | locked | synced | syncing | error
+  authResolved: false,    // has Firebase told us yet whether a session was restored?
   message: '',
   lastSync: null,
   remoteUpdatedAt: null,
@@ -68,6 +69,7 @@ async function cloudInit() {
     }
 
     auth.onAuthStateChanged(CLOUD._sdk.auth_, async u => {
+      CLOUD.authResolved = true;
       CLOUD.user = u || null;
       if (!u) { CLOUD.status = 'signed-out'; CLOUD.passphrase = null; render(); return; }
       CLOUD.status = 'locked';
@@ -76,6 +78,7 @@ async function cloudInit() {
     });
   } catch (e) {
     CLOUD.enabled = false;
+    CLOUD.authResolved = true;
     cloudFail('Could not load Firebase: ' + e.message);
   }
   return CLOUD.ready;
@@ -104,6 +107,7 @@ async function cloudSignOut() {
   if (!CLOUD._sdk) return;
   await CLOUD._sdk.auth.signOut(CLOUD._sdk.auth_);
   CLOUD.passphrase = null; CLOUD.salt = null; CLOUD.status = 'signed-out';
+  localStorage.removeItem(GUEST_KEY);      // back to the sign-in screen
   render();
 }
 
@@ -172,6 +176,92 @@ function cloudQueueSave() {
   CLOUD._timer = setTimeout(() => cloudPush(), 2500);
 }
 
+/* --------------------------------------------------------------- landing */
+const GUEST_KEY = 'mft.guest';
+const isGuest = () => localStorage.getItem(GUEST_KEY) === '1';
+
+/** Show the sign-in screen only when we know nobody is signed in and the
+ *  visitor has not chosen to carry on without an account. */
+function needsLanding() {
+  if (!cloudConfigured()) return false;         // offline build, or sync not set up
+  if (isGuest()) return false;
+  return !CLOUD.user;
+}
+
+/** True while Firebase is still restoring a session — render a placeholder
+ *  rather than flashing the sign-in page at someone who is already logged in. */
+function authPending() {
+  return cloudConfigured() && !CLOUD.authResolved && !isGuest();
+}
+
+function landingHTML() {
+  return `<div class="landing">
+    <div class="landing-card">
+      <div class="landing-brand"><span class="dot"></span><span>MF Tracker</span></div>
+      <h1>Your mutual funds, worked out properly.</h1>
+      <p class="lead">Upload the statement you already get from MFCentral. It reads every
+      transaction and gives you real cost basis, true XIRR, the tax on any exit before you
+      make it, and what twenty more years of this looks like.</p>
+
+      <ul class="landing-points">
+        <li><b>FIFO, not averages.</b> Cost basis and the short/long-term split are computed per purchase lot, the way the Income Tax Act requires.</li>
+        <li><b>Encrypted before it leaves your device.</b> Sync across your phone and laptop without us ever being able to read a holding, a folio or your PAN.</li>
+        <li><b>No fund database, no recommendations.</b> Everything it tells you traces back to your own statement.</li>
+      </ul>
+
+      <div class="landing-auth">
+        <button class="btn primary big" id="l_google">
+          <svg viewBox="0 0 18 18" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M17.6 9.2c0-.6-.05-1.2-.16-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8l3-2.3z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6z"/></svg>
+          Continue with Google
+        </button>
+        <div class="or"><span>or</span></div>
+        <label class="fld"><span>Email address</span><input id="l_email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+        <button class="btn big" id="l_link" style="width:100%">Email me a sign-in link</button>
+        <div id="l_msg" class="xs sec" style="margin-top:12px;min-height:18px"></div>
+      </div>
+
+      <div class="landing-guest">
+        <button class="linkbtn" id="l_guest">Try it without an account</button>
+        <span class="muted xs">— everything works, saved in this browser only</span>
+      </div>
+
+      <p class="landing-foot">Planning estimates, not financial or tax advice. Your statement is
+      parsed in your browser; nothing is uploaded unless you sign in and set a passphrase.</p>
+    </div>
+  </div>`;
+}
+
+function wireLanding() {
+  const $ = q => document.querySelector(q);
+  const msg = t => { const e = $('#l_msg'); if (e) e.innerHTML = t; };
+
+  if ($('#l_google')) $('#l_google').onclick = async () => {
+    msg('Opening Google…');
+    try { await cloudGoogle(); } catch (e) { msg(`<span class="down">${esc(e.message)}</span>`); }
+  };
+
+  const sendLink = async () => {
+    const email = ($('#l_email').value || '').trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg('<span class="down">Enter a valid email address.</span>'); return; }
+    $('#l_link').disabled = true; msg('Sending…');
+    try {
+      await cloudSendLink(email);
+      msg(`<b>Link sent to ${esc(email)}.</b> Open it in this browser to finish signing in.`);
+    } catch (e) { msg(`<span class="down">${esc(e.message)}</span>`); $('#l_link').disabled = false; }
+  };
+  if ($('#l_link')) $('#l_link').onclick = sendLink;
+  if ($('#l_email')) $('#l_email').onkeydown = e => { if (e.key === 'Enter') sendLink(); };
+
+  if ($('#l_guest')) $('#l_guest').onclick = () => {
+    localStorage.setItem(GUEST_KEY, '1');
+    if (!DB.holdings.length) TAB = 'upload';
+    render();
+  };
+}
+
+/** Leaving guest mode — from the header chip. */
+function exitGuest() { localStorage.removeItem(GUEST_KEY); render(); }
+
 /* ------------------------------------------------------------------- UI */
 function cloudChipHTML() {
   if (!cloudConfigured()) return '';
@@ -183,6 +273,9 @@ function cloudChipHTML() {
     'synced': ['Synced', 'ok'],
     'error': ['Sync problem', 'bad'],
   }[CLOUD.status] || ['', ''];
+  if (!CLOUD.user && isGuest()) {
+    return `<button class="chip" id="cloudChip" title="Sign in to sync across devices"><span class="dotstat"></span>No account · sign in</button>`;
+  }
   const who = CLOUD.user ? (CLOUD.user.email || 'signed in') : '';
   return `<button class="chip ${m[1]}" id="cloudChip" title="${esc(CLOUD.message || who)}"><span class="dotstat"></span>${esc(m[0])}${who && CLOUD.status === 'synced' ? ` · ${esc(who.split('@')[0])}` : ''}</button>`;
 }
@@ -198,6 +291,7 @@ function wireCloudChip() {
 }
 
 function cloudModal() {
+  if (!CLOUD.user && isGuest()) return exitGuest();
   if (!CLOUD.user) return signInModal();
   if (!CLOUD.passphrase) return passphraseModal();
   return accountModal();

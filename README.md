@@ -340,6 +340,20 @@ Visitors can also download the offline file from `/mf-tracker.html`.
    matters and hiding these does not. `.env` is still gitignored — not because the values
    are sensitive, but because a committed copy goes stale against your Vercel settings.
 
+### What visitors see
+
+With sync configured, the first thing a visitor gets is a **sign-in screen** — Google, or an
+email link. Underneath it is a quiet **"Try it without an account"** link that drops them
+straight into the tracker with everything saved in their own browser.
+
+That escape hatch is deliberate. Nobody can tell whether a portfolio tool is any good until
+they have loaded their own statement into it, and asking for an email first costs you most
+of the people who would have stayed. Guests get a *"No account · sign in"* chip in the header
+whenever they want to upgrade, and signing out returns them to the sign-in screen.
+
+With sync **not** configured — the offline file, or a deploy with no env vars — there is no
+sign-in screen at all and the app opens straight into the tracker. That is the default.
+
 ### Step 3 — check it before telling anyone
 
 - Sign in with a magic link on a phone and a laptop. The same passphrase should unlock the

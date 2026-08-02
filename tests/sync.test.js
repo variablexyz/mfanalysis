@@ -83,6 +83,15 @@ function save() { localStorage.setItem('mftracker.v3', JSON.stringify(DB)); clou
     console.log('globals:', await page.evaluate(() => ['cloudConfigured','cloudInit','encryptJSON','CLOUD','__FB','FAKE'].map(k => k + '=' + typeof window[k]).join(' ')));
   }
 
+  console.log('\nSign-in gate');
+  A(await page.evaluate(() => authPending() === true), 'shows a placeholder until Firebase reports back — no landing-page flash for signed-in users');
+  await page.evaluate(async () => { await cloudInit(); });
+  await page.waitForTimeout(100);
+  A(await page.evaluate(() => CLOUD.authResolved === true), 'auth resolves');
+  A(await page.evaluate(() => needsLanding() === true), 'signed out and not a guest → sign-in screen');
+  A(await page.evaluate(() => { localStorage.setItem('mft.guest', '1'); return needsLanding() === false; }), 'choosing "without an account" dismisses it');
+  A(await page.evaluate(() => { localStorage.removeItem('mft.guest'); return needsLanding(); }), 'and it comes back if that choice is cleared');
+
   console.log('\nStartup');
   A(await page.evaluate(() => cloudConfigured()), 'a config turns sync on');
   A(await page.evaluate(async () => { await cloudInit(); return CLOUD.ready; }), 'initialises against the SDK surface');
@@ -129,7 +138,9 @@ function save() { localStorage.setItem('mftracker.v3', JSON.stringify(DB)); clou
   A(await page.evaluate(() => FAKE.writes) === writes0 + 1, 'they coalesce into a single write');
 
   console.log('\nUnlocking on another device');
+  await page.evaluate(() => localStorage.setItem('mft.guest', '1'));
   await page.evaluate(async () => { await cloudSignOut(); });
+  A(await page.evaluate(() => localStorage.getItem('mft.guest') === null), 'signing out clears guest mode, so you land back on the sign-in screen');
   await page.waitForTimeout(150);
   A(await page.evaluate(() => CLOUD.passphrase === null), 'signing out drops the key from memory');
   await page.evaluate(() => { localStorage.removeItem('mftracker.v3'); DB = structuredClone(DEFAULTS); });

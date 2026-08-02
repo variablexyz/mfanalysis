@@ -514,9 +514,26 @@ function updateTabs() {
 }
 
 function render() {
+  const el = document.getElementById('view');
+
+  // Sign-in screen, when sync is configured and nobody is signed in.
+  // authPending() covers the moment before Firebase has restored a session —
+  // without it, a signed-in user sees the landing page flash on every load.
+  if (typeof authPending === 'function' && authPending()) {
+    document.body.classList.add('gate');
+    el.innerHTML = '<div class="landing"><div class="landing-card" style="text-align:center"><div class="spinner"></div><p class="sec">Checking your session…</p></div></div>';
+    return;
+  }
+  if (typeof needsLanding === 'function' && needsLanding()) {
+    document.body.classList.add('gate');
+    el.innerHTML = landingHTML();
+    wireLanding();
+    return;
+  }
+  document.body.classList.remove('gate');
+
   updateTabs();
   renderCloudSlot();
-  const el = document.getElementById('view');
   el.innerHTML = ({ dashboard: viewDashboard, holdings: viewHoldings, analytics: viewAnalytics, sales: viewSales, pool: viewPool, upload: viewUpload, settings: viewSettings })[TAB]();
   wire();
 }

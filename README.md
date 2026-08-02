@@ -314,18 +314,31 @@ Visitors can also download the offline file from `/mf-tracker.html`.
 
 6. **Project settings → Your apps → Web** — register a web app and copy the config values.
 
-7. **Vercel → Settings → Environment Variables**, all environments:
+7. **Set the six environment variables.** Copy `.env.example` to `.env`, paste your values
+   in, then either drop that file into Vercel or push it up from the terminal.
 
-   ```
-   FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN, FIREBASE_PROJECT_ID,
-   FIREBASE_STORAGE_BUCKET, FIREBASE_MESSAGING_SENDER_ID, FIREBASE_APP_ID
+   In the dashboard: **vercel.com → your project → Environment Variables** (it is its own
+   item in the left sidebar, not under a Settings tab). The page only exists once the
+   project has been imported.
+
+   From the terminal:
+
+   ```bash
+   vercel link
+   for K in FIREBASE_API_KEY FIREBASE_AUTH_DOMAIN FIREBASE_PROJECT_ID \
+            FIREBASE_STORAGE_BUCKET FIREBASE_MESSAGING_SENDER_ID FIREBASE_APP_ID; do
+     vercel env add $K production
+     vercel env add $K preview
+   done
    ```
 
-   Then redeploy (`vercel --prod`) — env vars are read at build time.
+   Then **redeploy** — `vercel --prod`, or push to `main`. Vercel bakes these in at build
+   time, so an existing deployment will not pick them up.
 
    These are **not secrets**. Firebase web config is public by design; every visitor's
    browser receives it. Access is enforced by the rules in step 5, which is why that step
-   matters and hiding these does not.
+   matters and hiding these does not. `.env` is still gitignored — not because the values
+   are sensitive, but because a committed copy goes stale against your Vercel settings.
 
 ### Step 3 — check it before telling anyone
 

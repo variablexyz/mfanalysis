@@ -6,6 +6,11 @@ public/
 .firebase/
 *.log
 
+# ---- environment / secrets ----
+.env
+.env.*
+!.env.example
+
 # ---- your Firebase config ----
 # Generated at build time from FIREBASE_* env vars, or written by
 # scripts/local-firebase-config.js when testing against the emulators.

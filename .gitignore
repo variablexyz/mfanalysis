@@ -1,0 +1,34 @@
+# ---- dependencies & build output ----
+node_modules/
+dist/
+public/
+.vercel/
+.firebase/
+*.log
+
+# ---- your Firebase config ----
+# Generated at build time from FIREBASE_* env vars, or written by
+# scripts/local-firebase-config.js when testing against the emulators.
+# Never commit it: the emulator variant points at 127.0.0.1, and committing a
+# real one just makes it stale relative to your Vercel env vars.
+firebase-config.js
+
+# ---- YOUR STATEMENTS ----
+# A CAS contains your PAN, address and entire portfolio. Drop them in fixtures/
+# to test against real data; they stay out of git. The .txt fixtures that ARE
+# committed are synthetic — see fixtures/summary-cas.txt.
+fixtures/*.pdf
+fixtures/*.xlsx
+fixtures/*.xls
+fixtures/*.csv
+*-backup-*.json
+
+# ---- editors & OS ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ---- test scratch ----
+tests/sync-harness.html

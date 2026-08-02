@@ -1,0 +1,6 @@
+fixtures/
+tests/
+dist/
+.git/
+*.md
+!README.md

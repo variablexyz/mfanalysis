@@ -1,0 +1,78 @@
+Consolidated Account Statement
+To Date : 31-Jul-2026 ) ( From Date : 01-Jan-2024
+PAN: AAAPZ1234A
+Sample Investor
+000000, Sampleland, India
+Mobile: 9000000000
+Email: sample@example.com
+Page 1 of 3 MFCentralDetailCAS_v1.2_0000000000_01-Jan-2024_31-Jul-2026 _-31/07/2026 1:00:00pm
+SoA Holdings Demat Holdings
+
+Consolidated Account Statement
+To Date : 31-Jul-2026 ) ( From Date : 01-Jan-2024
+Page 2 of 3 MFCentralDetailCAS_v1.2_0000000000_01-Jan-2024_31-Jul-2026 _-31/07/2026 1:00:00pm
+SoA Holdings Demat Holdings
+Transaction Amount (INR) Units 
+Price
+(INR) 
+Unit Balance Date
+Alpha Mutual Fund
+FOLIO NO: 1111111
+Alpha Flexi Cap Fund - Direct Plan - Growth (formerly Alpha Long Term Value Fund) (Advisor: DIRECT/Direct) ISIN: INF000A01001
+KYC : OK
+Opening Unit Balance: 0.000
+10-JAN-2024 Purchase - via Internet - DIRECT 50,000.00 500.000 100.00 500.000
+15-JAN-2024 Registration of Nominee 0.00 0.000 0.00 500.000
+10-JUN-2024 Purchase - via Internet - DIRECT 60,000.00 500.000 120.00 1,000.000
+10-JUN-2024 Purchase - via Internet - DIRECT 60,000.00 500.000 120.00 1,000.000
+19-MAR-2026 
+*REDEMPTION - Electronic Payment - via myCAMS Mobile App - HDFCH00880493783
+less STT 
+(24,000.00) (200.000) 120.00 800.000
+Closing Unit Balance: 800.000 Nav as on 30-JUL-2026: INR 125.0000 Valuation on 31-Jul-2026 : INR 1,00,000.00
+Beta Mutual Fund
+FOLIO NO: 2222222
+Beta Small Cap Fund - Regular Plan - Growth (Advisor: ARN-00000/Sample Distributor) ISIN: INF000B01002
+KYC : OK
+Opening Unit Balance: 200.000
+10-MAY-2025 Purchase Systematic Instalment No - 1 10,000.00 100.000 100.00 300.000
+Closing Unit Balance: 300.000 Nav as on 30-JUL-2026: INR 90.00 Valuation on 31-Jul-2026 : INR 27,000.00
+
+Consolidated Account Statement
+To Date : 31-Jul-2026 ) ( From Date : 01-Jan-2024
+Page 3 of 3 MFCentralDetailCAS_v1.2_0000000000_01-Jan-2024_31-Jul-2026 _-31/07/2026 1:00:00pm
+SoA Holdings Demat Holdings
+Transaction Amount (INR) Units 
+Price
+(INR) 
+Unit Balance Date
+Gamma Mutual Fund
+FOLIO NO: 3333333
+Gamma ELSS Tax Saver Fund - Direct Plan Growth (Advisor: DIRECT/Direct) ISIN: INF000C01003
+KYC : OK
+Opening Unit Balance: 300.000
+--- --- No Transaction during this statement period --- --- --- --- ---
+Closing Unit Balance: 300.000 Nav as on 30-JUL-2026: INR 120.00 Valuation on 31-Jul-2026 : INR 36,000.00
+Delta Mutual Fund
+FOLIO NO: 4444444
+Delta Liquid Fund - Direct Plan - Growth (Advisor: DIRECT/Direct) ISIN: INF000D01004
+KYC : OK
+Opening Unit Balance: 0.000
+01-SEP-2025 Switch In - From Delta Overnight Fund - via Internet 20,000.00 8.000 2,500.00 8.000
+Closing Unit Balance: 8.000 Nav as on 30-JUL-2026: INR 2,600.00 Valuation on 31-Jul-2026 : INR 20,800.00
+Epsilon Mutual Fund
+FOLIO NO: 5555555
+Epsilon Mid Cap Fund - Direct Plan - Growth (Advisor: DIRECT/Direct) ISIN: INF000E01005
+KYC : OK
+Opening Unit Balance: 0.000
+10-JAN-2025 Purchase Systematic Instalment No - 1 2,000.00 20.000 100.00 20.000
+10-FEB-2025 Purchase Systematic Instalment No - 2/120 2,000.00 20.000 100.00 40.000
+10-MAR-2025 Purchase Systematic Instalment No - 3/Insufficient Balance (2,000.00) (20.000) 100.00 20.000
+10-MAR-2025 Purchase Systematic Instalment No - 3/120 2,000.00 20.000 100.00 40.000
+10-MAY-2025 Purchase Systematic Instalment No - 5/120 2,000.00 20.000 100.00 60.000
+10-JUN-2025 Purchase Systematic Instalment No - 6/120 2,000.00 20.000 100.00 80.000
+10-JUL-2025 Purchase Systematic Instalment No - 7/120 2,000.00 20.000 100.00 100.000
+Closing Unit Balance: 100.000 Nav as on 30-JUL-2026: INR 110.00 Valuation on 31-Jul-2026 : INR 11,000.00
+--- --- No Folios Found --- --- --- --- ---
+#IDCW - Income Distribution cum Capital Withdrawal
+*SoA - Statement of Account

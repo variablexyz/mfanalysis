@@ -1,0 +1,57 @@
+Consolidated Account Summary
+( As on Date: 31-Jul-2026 )
+The Consolidated Account Statement is brought to you as an investor friendly initiative by
+CAMS and KFintech, and list the transactions, balances and valuation of Mutual Funds.
+PAN :AAAPZ1234A
+Sample Investor
+000000, Sampleland, India
+Mobile: 9000000000
+Email: sample@example.com
+MFCentralCASSummary_v2.1_0000000000_NON-ZERO-31/07/2026 1:00:00pm Page 1 of 3
+SoA Holdings Demat Holdings
+Allocation by Asset Class
+2.65%
+97.35% DEBT
+EQUITY
+
+Consolidated Account Summary
+( As on Date: 31-Jul-2026 )
+MFCentralCASSummary_v2.1_0000000000_NON-ZERO-31/07/2026 1:00:00pm Page 2 of 3
+SoA Holdings Demat Holdings
+Invested Value
+(INR)
+Market Value
+(INR)
+Gain/Loss
+(Absolute)
+Balance
+Units Folio No. Scheme Details NAV Date NAV
+Alpha Flexi Cap Fund - Direct Plan - Growth 90,000.00 1,00,000.00 10,000.00
+(+11.11%) 1111111 800.000 30-Jul-2026 125.0000
+Beta Small Cap Fund - Regular Plan - Growth 50,000.00 27,000.00 (23,000.00)
+(-46.00%) 2222222 300.000 30-Jul-2026 90.00
+Gamma ELSS Tax Saver Fund - Direct Plan
+Growth
+30,000.00 36,000.00 6,000.00
+(+20.00%) 3333333 300.000 30-Jul-2026 120.00
+Delta Liquid Fund - Direct Plan - Growth 20,000.00 20,800.00 800.00
+(+4.00%) 4444444 8.000 30-Jul-2026 2,600.00
+Total 1,83,800.00
+
+Consolidated Account Summary
+( As on Date: 31-Jul-2026 )
+MFCentralCASSummary_v2.1_0000000000_NON-ZERO-31/07/2026 1:00:00pm Page 3 of 3
+SoA Holdings Demat Holdings
+Invested Value
+(INR)
+Market Value
+(INR)
+Gain/Loss
+(Absolute)
+Balance
+Units Client Id Scheme Details NAV Date NAV
+ZETA MF-ZETA SILVER ETF 0.00 5,000.00 0.00
+(+0.00%) 12345678-99887766 25.0000 0.0000
+Total 5,000.00
+#IDCW - Income Distribution cum Capital Withdrawal
+*SoA - Statement of Account

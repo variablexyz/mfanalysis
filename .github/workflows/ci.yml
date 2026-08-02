@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      # parsing, FIFO, tax, analytics, projection, encryption,
+      # build guarantees, and the sync logic against an in-memory Firebase
+      - run: npm test
+
+      - name: Browser tests
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:ui

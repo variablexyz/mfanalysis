@@ -1,0 +1,32 @@
+{
+  "name": "mf-tracker",
+  "version": "2.0.0",
+  "description": "Offline Indian mutual fund portfolio tracker \u2014 parses CAS statements, FIFO cost basis, STCG/LTCG tax, idle-cash pool.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js --dev && node server.js",
+    "start": "node scripts/build.js && node server.js",
+    "test": "node tests/parser.test.js && node tests/build.test.js && node tests/sync.test.js",
+    "test:ui": "node scripts/build.js && node tests/ui.test.js",
+    "build:web": "node scripts/build.js --web",
+    "build:offline": "node scripts/build.js --offline",
+    "emulate": "firebase emulators:start --only auth,firestore --project mf-tracker-local",
+    "dev:sync": "node scripts/local-firebase-config.js && node scripts/build.js --dev && node server.js",
+    "test:sync": "node tests/sync.test.js"
+  },
+  "dependencies": {
+    "firebase": "^12.17.0",
+    "pdfjs-dist": "3.11.174",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "firebase-tools": "^15.25.1",
+    "playwright": "^1.44.1"
+  }
+}
